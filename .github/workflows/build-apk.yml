@@ -13,6 +13,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
       - name: Prepare www folder
         run: |
           mkdir -p www
@@ -24,8 +29,11 @@ jobs:
           npx cap init "Diamond Digging" "com.yasser.diamonddigging" --web-dir=www
           npx cap add android
           npx cap sync android
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Verify Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          ls -la "$ANDROID_HOME" || true
       - name: Build Debug APK
         run: |
           cd android
